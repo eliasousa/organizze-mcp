@@ -1,30 +1,12 @@
-# Organizze MCP
+# Organizze finance workspace
 
-Local MCP server exposing the [Organizze API](https://github.com/organizze/api-doc) so Claude Code can help manage finances via `.md` files in this repo.
+Personal finance notes and Claude Code skills on top of the official Organizze MCP (claude.ai connector).
 
 ## Setup
 
-1. Install Ruby 4.0 (see `.tool-versions`).
-2. `bundle install`
-3. Copy `.env.example` to `.env` and fill in:
-   - `ORGANIZZE_EMAIL` — your account email
-   - `ORGANIZZE_API_TOKEN` — from https://app.organizze.com.br/configuracoes/api-keys
-   - `ORGANIZZE_USER_AGENT` — e.g. `Organizze-MCP (you@example.com)` (required by the API)
-4. Restart Claude Code in this directory. It will pick up `.mcp.json` and prompt to approve the `organizze` server.
+Connect the Organizze connector in claude.ai. Claude Code picks it up as `mcp__claude_ai_Organizze__*` tools.
 
-## Tools
+## Skills
 
-- `get_user`
-- `list_accounts`, `list_categories`, `list_credit_cards`, `list_transfers`
-- `list_invoices` (requires `credit_card_id`)
-- `list_transactions` (optional `start_date`, `end_date` — `YYYY-MM-DD`)
-- `list_budgets` (requires `year`, `month`)
-- `update_transaction_category` (the only write tool — changes a transaction's `category_id`)
-
-## Run manually
-
-```
-bundle exec ruby bin/organizze-mcp
-```
-
-It speaks MCP over stdio.
+- `/categorize-imports` — review and categorize transactions imported today.
+- `/budget-targets` — compute monthly budget targets from salary.
